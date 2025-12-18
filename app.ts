@@ -1,18 +1,27 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { User } from './user/user';
-import { NgIf } from '@angular/common';
-
+import { ProductService } from './services/product.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, User, NgIf ],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
- counter = 0;
-  updateCounter() {
-    this.counter++;
+  constructor( private productService: ProductService) {
+     
   }
+   productData:{
+    id: number;
+    name: string;
+    price: number;
+}[] | undefined;
+  getProductData(){
+
+    this.productData=this.productService.getProductData();
+    console.log(this.productData);
+  }
+
 }
+
