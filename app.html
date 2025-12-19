@@ -1,8 +1,14 @@
-<h1>Services in Angular</h1>
+<h1>APIS CALLS IN ANGULAR</h1>
 
-<button (click)="getProductData()">load Product</button>
-
-@for (item of productData; track item) {
-  <h1>{{item.name}}</h1>
-  <h1>{{item.price}}</h1>
-}
+@for (products of productList; track products.id) {
+  <ul>
+    <li>  {{products.title}}</li>
+    <li>  {{products.price}}</li>
+     <li> {{products.description}}</li>
+     <li> {{products.category}}</li>
+    <li>  {{products.image}}</li>
+     <li> {{products.rating.rate}}</li>
+    <li>  {{products.rating.count}}</li>
+     <li> {{products.id}}</li>
+  </ul>
+}`

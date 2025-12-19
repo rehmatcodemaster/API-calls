@@ -1,27 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ProductService } from './services/product.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports:[RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  constructor( private productService: ProductService) {
-     
-  }
-   productData:{
-    id: number;
-    name: string;
-    price: number;
-}[] | undefined;
-  getProductData(){
+export class App implements OnInit {
+   productList:any;
 
-    this.productData=this.productService.getProductData();
-    console.log(this.productData);
-  }
+  constructor(private productService: ProductService) { }
 
+  ngOnInit() {
+    this.productService.getProductList().subscribe((data: any) => {
+      console.log(data);
+      this.productList = data.products;
+    }, (error) => {
+      console.error('Error fetching product list:', error);
+    });
+
+  }
 }
-
